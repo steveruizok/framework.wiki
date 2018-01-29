@@ -1,5 +1,3 @@
-# View
-
 A view is a page or screen in your project. More specifically, it is a full-sized scroll component with special hooks into the App component.
 
 ___
