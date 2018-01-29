@@ -4,7 +4,7 @@ The header simulates either an iOS environment, or the the safari browser of an 
 
 ___
 
-##Constructor
+## Constructor
 
 Unlike most components, you won't have to create an instance of the Header component. It is created automatically by the App component.
 
@@ -12,7 +12,7 @@ ___
 
 ## Properties
 
-### _header._title <string>
+### _header_.title <string>
 
 The header's title text. This property is normally set automatically through the App component.
 
@@ -31,11 +31,3 @@ Update the header's title, with a fade in and out. This method runs automaticall
 ```coffeescript
 myHeader.updateTitle('New Title')
 ```
-
-------
-
-## Events
-
-N/A
-
-___
