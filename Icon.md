@@ -37,7 +37,7 @@ myIcon = new Icon
 
 ## Methods
 
-### _icon_.addIcon(name\<string>, svgPathData\<string>)
+### _icon_.addIcon(name \<string>, svgPathData \<string>)
 
 Add a new SVG icon to the collection and change to that icon. There are probably easier ways to do custom icons in Framer, but if you do choose to go down this route, know that Icon's viewBox is `0 0 512 512`.
 
