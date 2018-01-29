@@ -1,5 +1,3 @@
-# Typography
-
 Framework adds several new classes for handling text styles. They extend __TextLayer__ and, apart from their new default properties, operate in exactly the same way as TextLayers.  
 
 When the project loads, these classes are created based on the styles set in the __Theme.coffee__ document, specifically in `Theme.styles`. You can customise a project's text styles by modifying this object: in addition to changing the default styles, removing styles will remove the resulting classes, and adding new styles will lead to new classes being created. 
