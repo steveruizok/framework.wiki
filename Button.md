@@ -8,9 +8,9 @@ A button will run a callback function when it is selected.
 
 ```coffeescript
 myButton = new Button
-	#text: 'Get Started'
-	#disabled: false
-	#secondary: false
+    #text: 'Get Started'
+    #disabled: false
+    #secondary: false
     #dark: false
     #select: -> null
 ```
@@ -24,7 +24,7 @@ The button's text label. Note that, if the button's width is left `undefined`, t
 
 ```coffeescript
 myButton = new Button
-	text: 'Click here!'
+    text: 'Click here!'
 
 myButton.text = 'Click here!'
 ```
@@ -35,7 +35,7 @@ The button's icon. If the button has a value for both `text` and `icon`, it will
 
 ```coffeescript
 myButton = new Button
-	icon: 'star'
+    icon: 'star'
 ```
 
 ### _button_.dark <bool>
@@ -44,7 +44,7 @@ Whether the button should be set to its dark display mode. Dark buttons work the
 
 ```coffeescript
 myButton = new Button
-	dark: true
+    dark: true
 ```
 
 ### _button_.secondary <bool>
@@ -53,7 +53,7 @@ Whether the button should be set to its secondary display mode. Secondary button
 
 ```coffeescript
 myButton = new Button
-	secondary: true
+    secondary: true
 ```
 
 ### _button_.disabled <bool>
@@ -62,7 +62,7 @@ Whether the button should be disabled. Buttons will not respond to interactions 
 
 ```coffeescript
 myButton = new Button
-	disabled: true
+    disabled: true
 	
 myButton.disabled = true
 ```
@@ -72,7 +72,7 @@ The button's callback function. This will run (or `try` to) when a non-disabled 
 
 ```coffeescript
 myButton = new Button
-	select: -> print 'hello world!'
+    select: -> print 'hello world!'
 
 myButton.select = -> print 'hello world!'
 ```
