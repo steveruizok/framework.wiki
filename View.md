@@ -14,7 +14,7 @@ ___
 
 ## Properties
 
-### _view._title <string>
+### _view._title \<string>
 
 The view's title. If the App is set to change its title based on the current view, this property will be used for the app's title.
 
@@ -25,7 +25,7 @@ myView = new View
 myView.title = 'Home'
 ```
 
-### _view._padding <object>
+### _view._padding \<object>
 
 The padding to use for new children. Layers with edges outside of the padding will be adjusted to fit into it. Changing a view's `padding` won't affect children already added to the view. To turn off padding, set a `null` value. When a View is created, its default paddings are `{top: 16, left: 16, right: 16}`.
 
@@ -35,7 +35,7 @@ myView = new View
     
 myView.padding = {top: 16, left: 16, right: 16}
 ```
-### _view._load <function>
+### _view._load \<function>
 
 The view's callback function. When the app loads this view as its current view, it will run its current view's `load` function with three arguments: the app instance, the new current view, and the app's previous view. 
 
@@ -55,7 +55,7 @@ Additional listeners may also be added to the view's `load` using standard event
 
 ## Methods
 
-### _view_.onLoad(callback <function> )
+### _view_.onLoad(callback \<function> )
 
 A Framerish shortcut for setting a view's `load` property.
 
