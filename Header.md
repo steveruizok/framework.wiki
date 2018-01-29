@@ -1,4 +1,4 @@
-The header simulates either an iOS environment, or the the safari browser of an iOS device.
+The header simulates either an iOS header, or the the header and footer of a safari browser on an iOS device.
 
 ___
 
