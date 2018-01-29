@@ -10,7 +10,7 @@ ___
 
 ## Properties
 
-### _header_.title <string>
+### _header_.title /<string>
 
 The header's title text. This property is normally set automatically through the App component.
 
@@ -22,7 +22,7 @@ myHeader.title = 'New Title'
 
 ## Methods
 
-### _header_.updateTitle(title)
+### _header_.updateTitle(title /<string>)
 
 Update the header's title, with a fade in and out. This method runs automatically when the App changes to a new View, based on that View's title.
 
