@@ -16,7 +16,7 @@ myButton = new Button
 
 ## Properties
 
-### _button_.text <string>
+### _button_.text \<string>
 
 The button's text label. Note that, if the button's width is left `undefined`, the button will automatically set its width based on the length of its text content.
 
@@ -27,7 +27,7 @@ myButton = new Button
 myButton.text = 'Click here!'
 ```
 
-### _button_.icon <string>
+### _button_.icon \<string>
 
 The button's icon. If the button has a value for both `text` and `icon`, it will show the icon to the left of the text. If `text` is set to null or `''`, the icon will be shown on its own. For more on icons, and which string names are valid, see the **Icons** documentation. Constructor only. 
 
@@ -36,7 +36,7 @@ myButton = new Button
     icon: 'star'
 ```
 
-### _button_.dark <bool>
+### _button_.dark \<bool>
 
 Whether the button should be set to its dark display mode. Dark buttons work the same as light buttons, but are meant for dark backgrounds. Constructor only.
 
@@ -45,7 +45,7 @@ myButton = new Button
     dark: true
 ```
 
-### _button_.secondary <bool>
+### _button_.secondary \<bool>
 
 Whether the button should be set to its secondary display mode. Secondary buttons work the same as primary buttons. Constructor only.
 
@@ -54,7 +54,7 @@ myButton = new Button
     secondary: true
 ```
 
-### _button_.disabled <bool>
+### _button_.disabled \<bool>
 
 Whether the button should be disabled. Buttons will not respond to interactions while they are disabled.
 
@@ -64,7 +64,7 @@ myButton = new Button
 	
 myButton.disabled = true
 ```
-### _button_.select <function>
+### _button_.select \<function>
 
 The button's callback function. This will run (or `try` to) when a non-disabled button is tapped. 
 
@@ -82,7 +82,7 @@ Additional listeners may also be added to the button's `select` using standard e
 
 ## Methods
 
-### _button_.onSelect(callback <function> )
+### _button_.onSelect(callback\<function> )
 
 A Framerish shortcut for setting a button's `select` property.
 
