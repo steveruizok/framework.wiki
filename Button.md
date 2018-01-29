@@ -1,5 +1,3 @@
-#Header
-
 A button will run a callback function when it is selected.
 
 ***
