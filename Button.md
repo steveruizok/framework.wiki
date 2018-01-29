@@ -82,7 +82,7 @@ Additional listeners may also be added to the button's `select` using standard e
 
 ## Methods
 
-### _button_.onSelect(callback\<function> )
+### _button_.onSelect(callback \<function> )
 
 A Framerish shortcut for setting a button's `select` property.
 
