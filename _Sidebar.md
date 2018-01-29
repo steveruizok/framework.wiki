@@ -6,5 +6,6 @@
 * [Button](https://github.com/steveruizok/framework/wiki/Button)
 * [TextInput](https://github.com/steveruizok/framework/wiki/TextInput)
 * [View](https://github.com/steveruizok/framework/wiki/View)
+* [Header](https://github.com/steveruizok/framework/wiki/Header)
 * [App](https://github.com/steveruizok/framework/wiki/App)
 * [Utilities](https://github.com/steveruizok/framework/wiki/Utilities)
