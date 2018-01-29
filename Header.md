@@ -1,5 +1,3 @@
-#Header
-
 The header simulates either an iOS environment, or the the safari browser of an iOS device.
 
 ___
