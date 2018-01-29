@@ -1,9 +1,9 @@
-Colors
-Typography
-Theme
-Icon
-[Button](https://github.com/steveruizok/framework/wiki/Button)
-TextInput
-View
-App
-Utilities
+* Colors
+* Typography
+* Theme
+* Icon
+* [Button](https://github.com/steveruizok/framework/wiki/Button)
+* TextInput
+* View
+* App
+* Utilities
