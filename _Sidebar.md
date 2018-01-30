@@ -4,6 +4,7 @@
 * [Theme](https://github.com/steveruizok/framework/wiki/Theme)
 * [Icon](https://github.com/steveruizok/framework/wiki/Icon)
 * [Button](https://github.com/steveruizok/framework/wiki/Button)
+* [Inputs](https://github.com/steveruizok/framework/wiki/Inputs)
 * [Checkbox](https://github.com/steveruizok/framework/wiki/Checkbox)
 * [Radiobox](https://github.com/steveruizok/framework/wiki/Radiobox)
 * [TextInput](https://github.com/steveruizok/framework/wiki/TextInput)
