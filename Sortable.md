@@ -24,19 +24,19 @@ An array to hold the sortable positions. Constructor only.
 positions = []
 
 for i in [0...3]
-    sortable = new Sortable
+    new Sortable
 	positions: positions
 ```
 
 ### _sortable_.padding \<number>
 
-The distance between this sortable and the one before it.
+The distance between this sortable and the one before it. Constructor only.
 
 ```coffeescript
 positions = []
 
 for i in [0...3]
-    sortable = new Sortable
+   new Sortable
 	positions: positions
         padding: 16
 ```
