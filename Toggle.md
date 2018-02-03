@@ -43,7 +43,7 @@ myToggle = new Toggle
 
 myToggle.toggled = false
 
-myToggle.on "change:toggled", (value, index, button) -> 
+myToggle.on "change:toggled", (value) -> 
     print "Is toggle toggled? " + value
 ```
 
