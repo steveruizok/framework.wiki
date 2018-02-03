@@ -10,6 +10,7 @@ positions = []
 for i in [0...3]
     new Sortable
 	positions: positions
+        #padding: 16
 ```
 ***
 
@@ -27,3 +28,15 @@ for i in [0...3]
 	positions: positions
 ```
 
+### _sortable_.padding \<number>
+
+The distance between this sortable and the one before it.
+
+```coffeescript
+positions = []
+
+for i in [0...3]
+    sortable = new Sortable
+	positions: positions
+        padding: 16
+```
