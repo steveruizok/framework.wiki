@@ -16,6 +16,8 @@
 * [Checkbox](https://github.com/steveruizok/framework/wiki/Checkbox)
 * [Radiobox](https://github.com/steveruizok/framework/wiki/Radiobox)
 * [TextInput](https://github.com/steveruizok/framework/wiki/TextInput)
+* [Segment](https://github.com/steveruizok/framework/wiki/Segment)
+* [Toggle](https://github.com/steveruizok/framework/wiki/Toggle)
 
 ## Extras
 * [Utilities](https://github.com/steveruizok/framework/wiki/Utilities)
