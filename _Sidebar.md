@@ -18,6 +18,7 @@
 * [TextInput](https://github.com/steveruizok/framework/wiki/TextInput)
 * [Segment](https://github.com/steveruizok/framework/wiki/Segment)
 * [Toggle](https://github.com/steveruizok/framework/wiki/Toggle)
+* [Sortable](https://github.com/steveruizok/framework/wiki/Sortable)
 
 ## Extras
 * [Utilities](https://github.com/steveruizok/framework/wiki/Utilities)
