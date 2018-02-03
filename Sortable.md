@@ -8,7 +8,7 @@ A Sortable part of a group of Sortables that may be dragged into new positions. 
 positions = []
 
 for i in [0...3]
-    sortable = new Sortable
+    new Sortable
 	positions: positions
 ```
 ***
