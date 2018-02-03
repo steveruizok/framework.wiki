@@ -1,4 +1,4 @@
-A Sortable part of a group of Sortables that may be dragged into new positions. Sortables are plan transparent Layers, however other layers may be added as children to Sortables.
+A Sortable part of a group of Sortables that may be dragged into new positions. Sortables are essentially plain transparent Layers, however other layers may be added as children to Sortables.
 
 ***
 
