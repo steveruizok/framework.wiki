@@ -4,7 +4,6 @@
 * [Theme](https://github.com/steveruizok/framework/wiki/Theme)
 * [Colors](https://github.com/steveruizok/framework/wiki/Colors)
 * [Typography](https://github.com/steveruizok/framework/wiki/Typography)
-* [Icon](https://github.com/steveruizok/framework/wiki/Icon)
 
 ## Structure
 * [App](https://github.com/steveruizok/framework/wiki/App)
@@ -12,6 +11,7 @@
 * [Header](https://github.com/steveruizok/framework/wiki/Header)
 
 ## Components
+* [Icon](https://github.com/steveruizok/framework/wiki/Icon)
 * [Button](https://github.com/steveruizok/framework/wiki/Button)
 * [Checkbox](https://github.com/steveruizok/framework/wiki/Checkbox)
 * [Radiobox](https://github.com/steveruizok/framework/wiki/Radiobox)
