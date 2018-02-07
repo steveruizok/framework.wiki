@@ -12,22 +12,22 @@ Layers will animate according to their own `animationOptions` property or, if no
 
 ```coffeescript
 mySortable = new SortableComponent
-	#closeGaps: true
-	#defaultState: 
-	#	scale: 1
-	#	shadowY: 0
-	#	shadowBlur: 0
-	#draggingState: 
-	#	scale: 1.07
-	#	shadowY: 2
-	#	shadowBlur: 16
+    #closeGaps: true
+    #defaultState: 
+    #   scale: 1
+    #   shadowY: 0
+    #   shadowBlur: 0
+    #draggingState: 
+    #   scale: 1.07
+    #   shadowY: 2
+    #   shadowBlur: 16
 
 for i in [0...3]
-	new Layer
-		parent: mySortable
-		y: 64 * i
-		height: 40
-		width: 200
+    new Layer
+        parent: mySortable
+        y: 64 * i
+        height: 40
+        width: 200
 ```
 ***
 
@@ -42,14 +42,14 @@ positions = []
 
 ```coffeescript
 mySortable = new SortableComponent
-	closeGaps: true
+    closeGaps: true
 
 layers = _.map [0...3], (i) ->
-	new Layer
-		parent: mySortable
-		y: 64 * i
-		height: 40
-		width: 200
+    new Layer
+        parent: mySortable
+        y: 64 * i
+        height: 40
+        width: 200
 
 layers[2].destroy()
 ```
@@ -66,16 +66,16 @@ The default state for all child layers. This is the visual state that layers sho
 
 ```coffeescript
 mySortable = new SortableComponent
-	defaultState: 
-		scale: 1
-		opacity: 1
+    defaultState: 
+        scale: 1
+        opacity: 1
 
 for i in [0...3]
-	new Layer
-		parent: mySortable
-		y: 64 * i
-		height: 40
-		width: 200
+    new Layer
+        parent: mySortable
+        y: 64 * i
+        height: 40
+        width: 200
 ```
 
 ### _sortable_.draggingState \<object>
@@ -84,17 +84,24 @@ The dragging state for all child layers. This is the visual state that layers sh
 
 ```coffeescript
 mySortable = new SortableComponent
-	defaultState: 
-		scale: 1
-		opacity: 1
-	draggingState: 
-		scale: 1.5
-		opacity: .5
+    defaultState: 
+        scale: 1
+        opacity: 1
+    draggingState: 
+        scale: 1.5
+        opacity: .5
 
 for i in [0...3]
-	new Layer
-		parent: mySortable
-		y: 64 * i
-		height: 40
-		width: 200
+    new Layer
+        parent: mySortable
+        y: 64 * i
+        height: 40
+        width: 200
 ```
+
+
+
+
+
+
+
