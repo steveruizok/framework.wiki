@@ -54,12 +54,6 @@ layers = _.map [0...3], (i) ->
 layers[2].destroy()
 ```
 
-### _sortable_.padding \<number>
-
-The distance between this sortable and the one before it. Constructor only.
-
-```
-
 ### _sortable_.defaultState \<object>
 
 The default state for all child layers. This is the visual state that layers should return to after being dragged.
