@@ -8,7 +8,7 @@ A Sortable part of a group of Sortables that may be dragged into new positions. 
 positions = []
 
 for i in [0...3]
-    new Sortable
+    new SortableComponent
 	positions: positions
         #padding: 16
 ```
@@ -24,7 +24,7 @@ An array to hold the sortable positions. Constructor only.
 positions = []
 
 for i in [0...3]
-    new Sortable
+    new SortableComponent
 	positions: positions
 ```
 
@@ -36,7 +36,7 @@ The distance between this sortable and the one before it. Constructor only.
 positions = []
 
 for i in [0...3]
-   new Sortable
+   new SortableComponent
 	positions: positions
         padding: 16
 ```
