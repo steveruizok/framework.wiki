@@ -25,8 +25,8 @@
 * [Toggle](https://github.com/steveruizok/framework/wiki/Toggle)
 
 ## Components
-* [Sortable](https://github.com/steveruizok/framework/wiki/Sortable)
-* [Carousel](https://github.com/steveruizok/framework/wiki/Carousel)
+* [SortableComponent](https://github.com/steveruizok/framework/wiki/SortableComponent)
+* [CarouselComponent](https://github.com/steveruizok/framework/wiki/CarouselComponent)
 
 ## Miscellaneous
 * [Tooltip](https://github.com/steveruizok/framework/wiki/Tooltip)
