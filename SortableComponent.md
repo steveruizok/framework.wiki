@@ -38,6 +38,9 @@ for i in [0...3]
 Whether the sortable should close up any gaps when child layers are removed or destroyed.
 
 ```coffeescript
+positions = []
+
+```coffeescript
 mySortable = new SortableComponent
     closeGaps: true
 
@@ -95,6 +98,30 @@ for i in [0...3]
         height: 40
         width: 200
 ```
+
+## Handle
+
+By default, dragging anywhere on a SortableComponent's child layers will cause that layer to begin dragging between positions. To limit this area to a specific "handle" for dragging, give the child layer its own child layer under the `layer.handle` property.
+
+```coffeescript
+mySortable = new SortableComponent
+
+for i in [0...3]
+    layer = new Layer
+        name: 'Child layer'
+        parent: mySortable
+        y: 64 * i
+        height: 40
+        width: 200
+
+    layer.handle = new Layer
+        name: 'Handle'
+        parent: layer
+        x: Align.right()
+        width: 44
+        height: layer.height
+```
+
 
 
 
