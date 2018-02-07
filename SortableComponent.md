@@ -38,9 +38,6 @@ for i in [0...3]
 Whether the sortable should close up any gaps when child layers are removed or destroyed.
 
 ```coffeescript
-positions = []
-
-```coffeescript
 mySortable = new SortableComponent
     closeGaps: true
 
