@@ -4,7 +4,7 @@ A View is a unique screen in your project. It's essentially a full screen scroll
 
 Views are Framework's secret to supporting Very Large Prototypes. The basic idea is that a View's content is only ever present while the View itself is showing. When the App loads a View, the View creates its content right then and there. When the App navigates away, the View erases its content.
 
-To manage this, Views have several "lifecycle" methods: `load` and `unload`. 
+To make this happen, Views have two "lifecycle" methods: `load` and `unload`. 
 
 When the App navigates to a View, its `load` method fires. When the App navigates away to show a different View, the View runs its `unload` method, then performs a little prolicide: it _immediately destroys_ all of its child Layers except for `content`, and all of `content`'s children, too. This returns the View to a blank slate. When the App navigates back to the View, either through a `showNext` or `showPrevious`, the View runs its `load` method again.
 
