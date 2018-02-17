@@ -6,7 +6,7 @@ Views are Framework's secret to supporting Very Large Prototypes. The basic idea
 
 To make this happen, Views have two "lifecycle" methods: `load` and `unload`. 
 
-When the App navigates to a View, its `load` method fires. When the App navigates away to show a different View, the View runs its `unload` method, then performs a little prolicide: it _immediately destroys_ all of its child Layers except for `content`, and all of `content`'s children, too. This returns the View to a blank slate. When the App navigates back to the View, either through a `showNext` or `showPrevious`, the View runs its `load` method again.
+When the App navigates to a View, its `load` method fires. When the App shows a different View, the View runs its `unload` method, then performs a little prolicide: it _immediately destroys_ all of its child Layers except for `View.content`, and all of `content`'s children, too. This returns the View to a blank slate. When the App navigates back to the View, either through a `showNext` or `showPrevious`, the View runs its `load` method again.
 
 For this to work, the View's `load` method **must** be used to create a View's content. Any descendants that are *not* created using the View's `load` method will be erased after the View unloads (and not re-created when it loads again).
 
