@@ -102,7 +102,7 @@ Additional event listeners may also be added to the view's `unload` using standa
 
 ## Methods
 
-### _view_.onLoad(callback \<function> )
+### _view_.onLoad(\<function> )
 
 A Framerish shortcut for setting a view's `load` callback.
 
@@ -110,7 +110,7 @@ A Framerish shortcut for setting a view's `load` callback.
 myView.onLoad -> print 'Hello world!'
 ```
 
-### _view_.onUnload(callback \<function> )
+### _view_.onUnload( \<function> )
 
 A Framerish shortcut for setting a view's `unload` callback.
 
