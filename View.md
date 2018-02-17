@@ -1,6 +1,4 @@
-A View is a unique screen in your project. It's essentially a full screen scroll component.
-
-Views are managed by the App component and have special hooks into the App component that help manage your project's flow. For example, if your App's `chrome` is set to `ios`, the view's `title` will appear in the App's header when the App shows the view.
+A View is a unique screen in your project. It's essentially a full screen scroll component with special hooks into the App component. 
 
 ### Lifecycle Methods
 
