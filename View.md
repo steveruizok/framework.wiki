@@ -102,7 +102,7 @@ Additional event listeners may also be added to the view's `unload` using standa
 
 ## Methods
 
-### _view_.onLoad(\<function> )
+### _view_.onLoad( \<function> )
 
 A Framerish shortcut for setting a view's `load` callback.
 
