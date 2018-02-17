@@ -2,6 +2,17 @@ A View is a unique screen in your project. It's essentially a full screen scroll
 
 Views are managed by the App component and have special hooks into the App component that help manage your project's flow. For example, if your App's `chrome` is set to `ios`, the view's `title` will appear in the App's header when the App shows the view.
 
+### Lifecycle Methods
+
+Views are Framework's secret to supporting Very Large Prototypes. The basic idea is that a View's content is only ever present while the View itself is showing. When the App loads a View, the View creates its content right then and there. When the App navigates away, the View erases its content.
+
+To manage this, Views have several "lifecycle" methods: `load` and `unload`. 
+
+When the App navigates to a View, its `load` method fires. When the App navigates away to show a different View, the View runs its `unload` method, then performs a little prolicide: it _immediately destroys_ all of its child Layers except for `content`, and all of `content`'s children, too. This returns the View to a blank slate. When the App navigates back to the View, either through a `showNext` or `showPrevious`, the View runs its `load` method again.
+
+For this to work, the View's `load` method **must** be used to create a View's content. Any descendants that are *not* created using the View's `load` method will be erased after the View unloads (and not re-created when it loads again).
+
+
 ___
 
 ## Constructor
@@ -17,17 +28,6 @@ myView.onLoad ->
 
 app.showNext(myView)
 ```
-
-### Lifecycle Methods
-
-Views are Framework's secret to supporting Very Large Prototypes. The basic idea is that a View's content is only ever present while the View itself is showing. When the App loads a View, the View creates its content right then and there. When the App navigates away, the View erases its content.
-
-To manage this, Views have several "lifecycle" methods: `load` and `unload`. 
-
-When the App navigates to a View, its `load` method fires. When the App navigates away to show a different View, the View runs its `unload` method, then performs a little prolicide: it _immediately destroys_ all of its child Layers except for `content`, and all of `content`'s children, too. This returns the View to a blank slate. When the App navigates back to the View, either through a `showNext` or `showPrevious`, the View runs its `load` method again.
-
-For this to work, the View's `load` method **must** be used to create a View's content. Any descendants that are *not* created using the View's `load` method will be erased after the View unloads (and not re-created when it loads again).
-
 ___
 
 ## Properties
