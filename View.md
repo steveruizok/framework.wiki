@@ -125,7 +125,7 @@ myView.onUnload -> print 'Goodbye world!'
 
 ### _view_.on "load"
 
-Events may be added to the view using the `"load"` event. Adding listeners will not change or replace the view's `load` property.
+Events may be added to the View using the `"load"` event. Adding listeners will not change or replace the view's `load` property.
 
 ```coffeescript
 myView.on "load", -> print "view is loaded!"
@@ -133,7 +133,7 @@ myView.on "load", -> print "view is loaded!"
 
 ### _view_.on "unload"
 
-Events may be added to the view using the `"unload"` event. Adding listeners will not change or replace the view's `unload` property.
+Events may be added to the View using the `"unload"` event. Adding listeners will not change or replace the view's `unload` property.
 
 ```coffeescript
 myView.on "unload", -> print "view just unloaded!"
