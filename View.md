@@ -52,6 +52,17 @@ myView = new View
 myView.padding = {top: 16, left: 16, right: 16}
 ```
 
+### _view_.preserveContent \<boolean>
+
+By default, all Views destroy their content when the View unloads. This is right and natural, but it may cause problems on certain drill-down interfaces, such as when returning to the results of a search. To prevent the View from resetting when it unloads, you can enable `preserveContent`. 
+
+```coffeescript
+myView = new View
+    preserveContent: true
+    
+myView.preserveContent = true
+```
+
 ### _view_.load \<function>
 
 When the App shows a new View, it will run the View's `load` method with three arguments: the app instance, the App's new current view (`this` view), and the app's previous View. This method should be used to create all of the View's content (Layers, etc). 
