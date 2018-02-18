@@ -54,10 +54,10 @@ myTextInput.on "change:value", (value) ->
 
 ## Methods
 
-### _view_.forceBlur()
+### _textInput_.forceBlur()
 
 Force the TextInput to lose focus. On mobile, this will close the keyboard.
 
 ```coffeescript
-myView.forceBlur()
+myTextInput.forceBlur()
 ```
