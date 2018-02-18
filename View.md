@@ -19,6 +19,7 @@ ___
 myView = new View
     #title: 'Getting Started'
     #padding: {top: 16, left: 16, right: 16}
+    #key: '0.0.1 My View'
 
 myView.onLoad ->
     new Layer
@@ -51,6 +52,16 @@ myView = new View
     
 myView.padding = {top: 16, left: 16, right: 16}
 ```
+
+### _view_.key \<object>
+
+Adds a fixed label to the View for testing and demonstration purposes. Constructor only.
+
+```coffeescript
+myView = new View
+    key: "0.0.1 My View"
+```
+
 
 ### _view_.preserveContent \<boolean>
 
