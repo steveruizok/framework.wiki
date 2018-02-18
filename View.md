@@ -63,6 +63,18 @@ myView = new View
 myView.preserveContent = true
 ```
 
+
+### _view_.oneoff \<boolean>
+
+If enabled, the View will destroy itself after it unloads. 
+
+```coffeescript
+myView = new View
+    oneoff: true
+    
+myView.oneoff = true
+```
+
 ### _view_.load \<function>
 
 When the App shows a new View, it will run the View's `load` method with three arguments: the app instance, the App's new current view (`this` view), and the app's previous View. This method should be used to create all of the View's content (Layers, etc). 
