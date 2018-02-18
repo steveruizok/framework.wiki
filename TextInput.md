@@ -50,4 +50,14 @@ myTextInput.on "change:value", (value) ->
     print 'The text input's value is: ' + value
 ```
 
+------
 
+## Methods
+
+### _view_.forceBlur()
+
+Force the TextInput to lose focus. On mobile, this will close the keyboard.
+
+```coffeescript
+myView.forceBlur()
+```
