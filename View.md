@@ -36,6 +36,10 @@ myView.onLoad (loremText) ->
 myView.onPostload ->
     Utils.stack(@content.children, 16)
     @updateContent()
+
+
+# Launch view
+app.showNext(myView)
 ```
 
 ### Lifecycle Methods
