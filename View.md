@@ -38,8 +38,6 @@ myView.onPostload ->
     @updateContent()
 
 
-# Launch view
-app.showNext(myView)
 ```
 
 ### Lifecycle Methods
