@@ -1,33 +1,41 @@
-A View is a unique screen in your project. It's essentially a full screen scroll component with special hooks into the App component. 
+A View is a unique screen in your project. It's essentially a full screen scroll component with special hooks into the App component. A common format for a View is shown here:
 
 ```coffeescript
-# 0.0.0 Landing View
+# 0.0.0 My View
 
-landingView = new View
-	title: 'Landing'
-	key: "0.0.0"
-	contentInset:
-		bottom: 0
-
-
-landingView.onPreload (resolve, reject) ->
-	preloadData = 
-		title: "Best App"
-	
-	resolve(preloadData)
+myView = new View
+    title: 'Landing'
+    key: "0.0.0"
+    contentInset:
+        top: 0
+        bottom: 72
 
 
-landingView.onLoad (preloadData) ->
-	new Layer
-		parent: @
-		x: Align.center()
-		y: 232
-	 
-	# Events
+myView.onPreload (resolve, reject) ->
+    fetch "https://baconipsum.com/api/?type=meat-and-filler"
+    .then (response) -> response.json()
+        .then (json) -> resolve(json[0])
 
 
-landingView.onPostload (preloadData) ->
+myView.onLoad (loremText) ->
+
+    # LAYERS
+
+    for sentence, i in loremText.split('  ')
+        new TextLayer
+            parent: @content
+            width: @width
+            fontSize: 16
+            text: sentence
+
+    # EVENTS
+
+    @content.children[0].onTap -> print "Hello world!"
+
+
+myView.onPostload ->
     Utils.stack(@content.children, 16)
+    @updateContent()
 ```
 
 ### Lifecycle Methods
