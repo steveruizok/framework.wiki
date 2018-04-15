@@ -1,5 +1,35 @@
 A View is a unique screen in your project. It's essentially a full screen scroll component with special hooks into the App component. 
 
+```coffeescript
+# 0.0.0 Landing View
+
+landingView = new View
+	title: 'Landing'
+	key: "0.0.0"
+	contentInset:
+		bottom: 0
+
+
+landingView.onPreload (resolve, reject) ->
+	preloadData = 
+		title: "Best App"
+	
+	resolve(preloadData)
+
+
+landingView.onLoad (preloadData) ->
+	new Layer
+		parent: @
+		x: Align.center()
+		y: 232
+	 
+	# Events
+
+
+landingView.onPostload (preloadData) ->
+    Utils.stack(@content.children, 16)
+```
+
 ### Lifecycle Methods
 
 Views are Framework's secret to supporting Very Large Prototypes. The basic idea is that a View's content is only ever present while the View itself is showing. When the App loads a View, the View creates its content right then and there. When the App navigates away, the View erases its content.
