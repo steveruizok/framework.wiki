@@ -4,11 +4,16 @@ A View is a unique screen in your project. It's essentially a full screen scroll
 
 Views are Framework's secret to supporting Very Large Prototypes. The basic idea is that a View's content is only ever present while the View itself is showing. When the App loads a View, the View creates its content right then and there. When the App navigates away, the View erases its content.
 
-To make this happen, Views have two "lifecycle" methods: `load` and `unload`. 
+To make this happen, Views have four "lifecycle" methods: `preload`, `load`, `postload` and `unload`.
 
-When the App navigates to a View, its `load` method fires. When the App shows a different View, the View runs its `unload` method. Then the View _destroys all of its child Layers_ except for `View.content` -- and all of `content`'s children, too. When the App navigates back to the View, either through a `showNext` or `showPrevious`, the View runs its `load` method again.
+When the App navigates to a view ( using `app.showNext(view)` ), it runs `view.preload`, a Promise. When the Preload promise resolves, it passes the resolved data into `view.load`, a method. When this method completes and the stack clears, it then runs `view.postload`, another method, and transitions to the view. 
 
-For this to work, the View's `load` method **must** be used to create a View's content. Any descendants that are *not* created using the View's `load` method will be erased after the View unloads (and not re-created when it loads again).
+The first methods are used to generate content. Because `view.preload` is a Promise, it can be used to fetch asynchronous data. The App will show a "loading" animation as it waits for the `preload` promise to resolve. App.load is where most of the work will be done, and should be used to build all of the layers and functions that operate on those layers.
+
+Later, when the App navigates to a different view, it runs the exiting view's `view.unload` method.
+This method _destroys all of the view's child Layers_ except for `view.content` -- and then it destroys all of `content`'s children, too. When the App navigates back to the View, however, either through a `showNext` or `showPrevious`, the View runs its `load` method again, rebuilding the content.
+
+For this to work, the View's `preload` and/or `load` methods **must** be used to create a View's content. Any descendants that are *not* created using these methods will be erased after the View unloads, and not re-created when it loads again.
 
 
 ___
@@ -86,60 +91,147 @@ myView = new View
 myView.oneoff = true
 ```
 
+### _view_.preload \<Promise>
+
+When the App shows a new View, it will first run the View's `preload` Promise. By default, this Promise resolves immediately. When redefining `view.preload`, be sure that the promise resolves. Any data it resolves will be passed into the `view.load` method. It should be overwritten using the `view.onPreload` method.
+
+```coffeescript
+myView = new View
+
+myView.onPreload (resolve, reject) ->
+    fetch "https://baconipsum.com/api/?type=meat-and-filler"
+    .then (response) -> response.json()
+        .then (json) -> resolve(json[0])
+
+myView.onLoad (loremText) ->
+	
+    new TextLayer
+        parent: @content
+        width: @width
+        fontSize: 16
+        text: loremText
+
+```
+
+
 ### _view_.load \<function>
 
-When the App shows a new View, it will run the View's `load` method with three arguments: the app instance, the App's new current view (`this` view), and the app's previous View. This method should be used to create all of the View's content (Layers, etc). 
+When the App shows a new View, it will run the View's `load` method as soon as `view.preload` resolves, with the resolved data as an argument. This method should be used to create all of the View's layers and functions that operate on those layers. 
 
 A View **must** have a `load` property - you'll get an error if you try to show a View that doesn't have one.
 
 ```coffeescript
 myView = new View
-    load: (app, current, previous) -> 
-        print 'hello world!'
 
-        new Layer
-            parent: @
+myView.onPreload (resolve, reject) ->
+    fetch "https://baconipsum.com/api/?type=meat-and-filler"
+    .then (response) -> response.json()
+        .then (json) -> resolve(json[0])
 
-myView.load = (app, current, previous) ->
-    print 'hello world!'
-    new Layer
-        parent: @
+myView.onLoad (loremText) ->
+	
+    new TextLayer
+        parent: @content
+        width: @width
+        fontSize: 16
+        text: loremText
 
-app.showNext(myView) # prints 'hello world!'
 ```
 
 Additional event listeners may also be added to the view's `load` using standard events, shown in the __Events__ section below.
+
+### _view_.postLoad \<function>
+
+The `view.postLoad` method will run after `view.load` completes and after a 1 millisecond timeout, giving the current stack a chance to clear. This method is useful for performing cleanup and positioning work on the layers created in `view.load`.
+
+```coffeescript
+myView = new View
+
+myView.onPreload (resolve, reject) ->
+    fetch "https://baconipsum.com/api/?type=meat-and-filler"
+    .then (response) -> response.json()
+        .then (json) -> resolve(json[0])
+
+myView.onLoad (loremText) ->
+	
+    for sentence, i in loremText.split('  ')
+        new TextLayer
+            parent: @content
+            width: @width
+            fontSize: 16
+            text: sentence
+
+myView.onPostload ->
+    Utils.stack(@content.children, 16)
+    @updateContent()
+```
+
+Additional event listeners may also be added to the view's `load` using standard events, shown in the __Events__ section below.
+
 
 ### _view_.unload \<function>
 
 When the App navigates away from a View, it will run the View's `unload` method with three arguments: the app instance, the App's new current View, and the app's previous View (`this` view). This method will run just before the View destroys its sublayers. 
 
-A View does not need to have an `unload` property.
-
 ```coffeescript
 myView = new View
-    unload: (app, current, previous) -> 
-        print 'goodbye world!'
 
-myView.load = (app, current, previous) ->
-    print 'goodbye world!'
+myView.onPreload (resolve, reject) ->
+    fetch "https://baconipsum.com/api/?type=meat-and-filler"
+    .then (response) -> response.json()
+        .then (json) -> resolve(json[0])
 
-app.showNext(myView)
-app.showNext(myOtherView) # prints "goodbye world!"
+myView.onLoad (loremText) ->
+	
+    for sentence, i in loremText.split('  ')
+        new TextLayer
+            parent: @content
+            width: @width
+            fontSize: 16
+            text: sentence
+
+myView.onPostload ->
+    Utils.stack(@content.children, 16)
+    @updateContent()
+
+myView.onUnload ->
+    database.meaninglessData = @content.children.length
 ```
-
-Additional event listeners may also be added to the view's `unload` using standard events, shown in the __Events__ section below.
 
 ------
 
 ## Methods
+
+### _view_.onPreload( \<promise> )
+
+A Framerish shortcut for setting a view's `preload` Promise.
+
+```coffeescript
+myView.onPreload (resolve, reject) ->
+    Utils.domLoadJSON "data/users.json", (data) -> 
+        resolve(data)
+```
 
 ### _view_.onLoad( \<function> )
 
 A Framerish shortcut for setting a view's `load` callback.
 
 ```coffeescript
-myView.onLoad -> print 'Hello world!'
+myView.onLoad (data) -> 
+    for user in data
+        new TextLayer
+            parent: @content
+            text: user.name
+```
+
+### _view_.onPostload( \<function> )
+
+A Framerish shortcut for setting a view's `postload` callback.
+
+```coffeescript
+myView.onPostload -> 
+    Utils.stack(@content.children, 16)
+    @updateContent()
 ```
 
 ### _view_.onUnload( \<function> )
@@ -147,8 +239,8 @@ myView.onLoad -> print 'Hello world!'
 A Framerish shortcut for setting a view's `unload` callback.
 
 ```coffeescript
-myView.onUnload -> print 'Goodbye world!'
-
+myView.onUnload -> 
+    print 'Goodbye world!'
 ```
 
 ------
